@@ -25,9 +25,16 @@ cmake .. "${EXTRA_ARGS[@]}" \
   -DACTS_USE_SYSTEM_LIBS=ON \
   -DACTS_BUILD_PLUGIN_DD4HEP=ON \
   -DACTS_BUILD_PLUGIN_JSON=ON \
+  -DACTS_BUILD_EXAMPLES=ON \
+  -DACTS_BUILD_PLUGIN_EDM4HEP=ON \
+  -DACTS_BUILD_EXAMPLES_GEANT4=ON \
+  -DACTS_BUILD_PYTHON_BINDINGS=ON \
   -DDD4hep_DIR="${PREFIX}/cmake" \
   -DCMAKE_PREFIX_PATH="${PREFIX}/cmake;${PREFIX}"
 
 NPROC=$(nproc 2>/dev/null || sysctl -n hw.ncpu)
 make -j"$NPROC"
 make install
+
+# the bindings install to $PREFIX/python/acts; put that on sys.path
+echo "../../../python" > "${SP_DIR}/acts.pth"
