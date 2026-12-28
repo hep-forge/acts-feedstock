@@ -89,7 +89,8 @@ test:
     - test -f "${PREFIX}/lib/libActsExamplesFramework.so" || test -f "${PREFIX}/lib/libActsExamplesFramework.dylib"
     - test -f "${PREFIX}/lib/libActsPluginEDM4hep.so" || test -f "${PREFIX}/lib/libActsPluginEDM4hep.dylib"
     - test -f "${PREFIX}/include/ActsExamples/EventData/Track.hpp"
-    - python -c "import acts, acts.examples"
+    - test -f "${PREFIX}/lib/libActsExamplesIoRoot.so" || test -f "${PREFIX}/lib/libActsExamplesIoRoot.dylib"
+    - python -c "import acts, acts.examples, acts.examples.root"
 about:
   home: "https://acts.readthedocs.io/"
   dev_url: "https://github.com/acts-project/acts"
