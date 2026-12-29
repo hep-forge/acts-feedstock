@@ -90,6 +90,7 @@ test:
     - test -f "${PREFIX}/lib/libActsPluginEDM4hep.so" || test -f "${PREFIX}/lib/libActsPluginEDM4hep.dylib"
     - test -f "${PREFIX}/include/ActsExamples/EventData/Track.hpp"
     - test -f "${PREFIX}/lib/libActsExamplesIoRoot.so" || test -f "${PREFIX}/lib/libActsExamplesIoRoot.dylib"
+    - test -z "$(grep -rlE '_build_env|/usr/lib/gcc' "${PREFIX}/lib/cmake/Acts")"
     - python -c "import acts, acts.examples, acts.examples.root"
 about:
   home: "https://acts.readthedocs.io/"

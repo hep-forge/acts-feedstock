@@ -19,6 +19,8 @@ if [[ "$(uname)" == "Darwin" ]]; then
                -DEXPAT_LIBRARY="${PREFIX}/lib/libexpat${SHLIB_EXT}")
 fi
 
+# dl_LIBRARY and Backtrace: keep build-machine paths out of the exported
+# Acts::PluginFpeMonitoring target
 cmake .. "${EXTRA_ARGS[@]}" \
   -DCMAKE_INSTALL_PREFIX="${PREFIX}" \
   -DCMAKE_BUILD_TYPE=Release \
@@ -31,6 +33,8 @@ cmake .. "${EXTRA_ARGS[@]}" \
   -DACTS_BUILD_PLUGIN_EDM4HEP=ON \
   -DACTS_BUILD_EXAMPLES_GEANT4=ON \
   -DACTS_BUILD_PYTHON_BINDINGS=ON \
+  -Ddl_LIBRARY:STRING=dl \
+  -DCMAKE_DISABLE_FIND_PACKAGE_Backtrace=ON \
   -DDD4hep_DIR="${PREFIX}/cmake" \
   -DCMAKE_PREFIX_PATH="${PREFIX}/cmake;${PREFIX}"
 
